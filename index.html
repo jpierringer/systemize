@@ -123,10 +123,12 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--lime
 
 /* timeline */
 .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;counter-reset:t}
-.tl:before{content:"";position:absolute;left:0;right:0;top:19px;height:3px;background:linear-gradient(90deg,var(--lime),var(--cyan))}
-.tl .s{position:relative;padding-top:56px}
-.tl .s:before{content:"";position:absolute;left:3px;top:6px;width:28px;height:28px;background:var(--navy);transform:rotate(45deg);border-radius:5px;border:4px solid #fff;box-shadow:0 0 0 3px var(--navy)}
-.tl .s:after{counter-increment:t;content:counter(t);position:absolute;left:3px;top:6px;width:28px;height:28px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.tl:before{content:"";position:absolute;left:26px;right:calc((100% - 66px)/4 - 26px);top:24px;height:4px;background:linear-gradient(90deg,var(--lime),var(--cyan))}
+.tl .s{position:relative;padding-top:64px}
+/* diamond and number share one 36px box, so both centre on the line (26px in) */
+.tl .s:before,.tl .s:after{box-sizing:border-box;position:absolute;left:8px;top:8px;width:36px;height:36px}
+.tl .s:before{content:"";background:var(--navy);transform:rotate(45deg);border-radius:5px;border:4px solid #fff;box-shadow:0 0 0 3px var(--navy)}
+.tl .s:after{counter-increment:t;content:counter(t);display:grid;place-items:center;line-height:1;padding-bottom:1.5px;color:#fff;font-weight:800;font-size:14px}
 .tl h3{margin-bottom:4px}
 .tl .when{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px}
 .tl p{font-size:15.5px;color:var(--ink2)}
@@ -240,10 +242,10 @@ footer img{width:180px}
  nav a:not(.btn){display:none}
  .hero-grid,.calc,.proof,.contact,.about{grid-template-columns:1fr}
  .fixes,.plans,.own{grid-template-columns:1fr}
- .tl{grid-template-columns:1fr;gap:6px;padding-left:6px}
- .tl:before{left:17px;right:auto;top:6px;bottom:6px;width:3px;height:auto;background:linear-gradient(var(--lime),var(--cyan))}
- .tl .s{padding:2px 0 22px 62px}
- .tl .s:before,.tl .s:after{top:2px;left:4px}
+ .tl{grid-template-columns:1fr;gap:6px}
+ .tl:before{left:24px;right:auto;top:26px;bottom:26px;width:4px;height:auto;background:linear-gradient(var(--lime),var(--cyan))}
+ .tl .s{padding:10px 0 22px 70px}
+ .tl .s:last-child{background:#fff}
  section{padding:62px 0}
  .hero{padding:40px 0 56px}
  header img{width:170px}
