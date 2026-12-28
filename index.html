@@ -550,13 +550,12 @@ footer img{width:180px}
 <div class="stickybar" id="stickybar"><span>$497 founding price<small>5 spots, starting January 2027</small></span><a class="btn lime sm" href="#contact">Claim a spot</a></div>
 
 <script>
-/* ---------- CONFIG: fill these in before publishing ---------- */
+/* ---------- CONFIG ---------- */
 var CONFIG = {
-  CONTACT_EMAIL: "",      // e.g. "hello@systemize.cc" (used for the email link and as a fallback)
-  SUPABASE_URL: "",       // e.g. "https://abcd1234.supabase.co"
-  SUPABASE_ANON_KEY: "",  // the public anon key (safe in the browser when RLS is on, see supabase/leads.sql)
-  SUPABASE_SCHEMA: "systemize",
-  SUPABASE_TABLE: "leads"
+  CONTACT_EMAIL: "jp@systemize.cc",  // email link and fallback
+  SUPABASE_URL: "https://sjwarllnehssyphoormc.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_eGv0iwOKZ1DP6JixaXZnrQ_vI6nax4S",  // publishable key, meant for the browser
+  SUPABASE_RPC: "systemize_submit_lead"  // submit-only function, see supabase/leads.sql
 };
 /* Case study: leave null to show the "coming soon" card. Fill in once the client approves, e.g.
 var CASE_STUDY = {
@@ -627,10 +626,10 @@ var CASE_STUDY = null;
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){show('err','That email address doesn\'t look right. Please check it.');return}
     if(CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY){
       btn.disabled=true;btn.textContent='Sending...';
-      fetch(CONFIG.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+CONFIG.SUPABASE_TABLE,{
+      fetch(CONFIG.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+CONFIG.SUPABASE_RPC,{
         method:'POST',
-        headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_ANON_KEY,'Authorization':'Bearer '+CONFIG.SUPABASE_ANON_KEY,'Content-Profile':CONFIG.SUPABASE_SCHEMA,'Prefer':'return=minimal'},
-        body:JSON.stringify({name:d.name,business:d.business,email:d.email,phone:d.phone||null,message:d.message,source:'systemize.cc'})
+        headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_ANON_KEY},
+        body:JSON.stringify({p_name:d.name,p_business:d.business,p_email:d.email,p_phone:d.phone||null,p_message:d.message})
       }).then(function(r){
         if(!r.ok) throw new Error('HTTP '+r.status);
         form.reset();show('ok','Thank you! Your note is in, and I\'ll reply soon.');
